@@ -11,4 +11,4 @@ Tested the JSONPlaceholder API using Postman.
 - `GET /posts` — checks the status, response array and post fields.
 
 ### Run the collection
-Download `jsonplaceholder-tests.postman_collection.json` and import it into Postman. Run the collection to execute both requests and view the test results.
+Download `JSONPlaceholder.postman_collection.json` and import it into Postman. Run the collection to execute both requests and view the test results.
