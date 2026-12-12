@@ -1,6 +1,6 @@
 # qa-api-testing-portfolio
 
-# API Testing Portfolio
+
 
 ## Week 3, Day 1: JSONPlaceholder
 
