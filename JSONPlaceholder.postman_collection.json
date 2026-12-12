@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "c6abee98-3974-4026-b21c-42ca99464349",
+    "name": "JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60846585",
+    "_collection_link": "https://go.postman.co/collection/60846585-c6abee98-3974-4026-b21c-42ca99464349?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get a single post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              " var post = pm.response.json();",
+              "",
+              "pm.test(\"Status Code is 200\", function(){",
+              "    pm.response.to.have.status(200)",
+              "});",
+              "",
+              "pm.test(\"Response Body is JSON\", () => {",
+              "",
+              "    pm.expect(post).to.be.an('object');",
+              "    pm.expect(post).to.have.property('id');",
+              "    pm.expect(post).to.have.property('userId');",
+              "    pm.expect(post).to.have.property('title');",
+              "    pm.expect(post).to.have.property('body');",
+              "});",
+              "",
+              "pm.test(\"Post has the expected fields\", () => {",
+              "    pm.expect(post.id).to.eql(1);",
+              "    pm.expect(post.id).to.be.a(\"number\");",
+              "    pm.expect(post.userId).to.be.a(\"number\");",
+              "    pm.expect(post.title).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(post.body).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "pm.test('The Response Time is Under 1000ms', () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000)",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/posts/1",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              " var posts = pm.response.json();",
+              "",
+              "pm.test(\"Status Code is 200\", function(){",
+              "    pm.response.to.have.status(200)",
+              "});",
+              "",
+              "pm.test(\"Response Body is JSON\", () => {",
+              "    pm.expect(posts).to.be.an('array');",
+              "    pm.expect(posts.length).to.be.at.least(1)",
+              "",
+              "});",
+              "",
+              "pm.test(\"Post has the expected fields\", () => {",
+              "    posts.forEach(post => {",
+              "    pm.expect(post).to.have.property('id');",
+              "    pm.expect(post).to.have.property('userId');",
+              "    pm.expect(post).to.have.property('title');",
+              "    pm.expect(post).to.have.property('body');",
+              "",
+              "    pm.expect(post.id).to.be.a(\"number\");",
+              "    pm.expect(post.userId).to.be.a(\"number\");",
+              "    pm.expect(post.title).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(post.body).to.be.a('string').and.not.empty;",
+              "",
+              "    })",
+              "});",
+              "",
+              "pm.test('The Response Time is Under 1000ms', () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000)",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/posts",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseURL",
+      "value": ""
+    }
+  ]
+}
