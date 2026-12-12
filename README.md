@@ -1,8 +1,6 @@
 # qa-api-testing-portfolio
 
-
-
-## Week 3, Day 1: JSONPlaceholder
+## Day 1: JSONPlaceholder
 
 Tested the JSONPlaceholder API using Postman.
 
