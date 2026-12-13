@@ -10,3 +10,12 @@ Tested the JSONPlaceholder API using Postman.
 
 ### Run the collection
 Download `JSONPlaceholder.postman_collection.json` and import it into Postman. Run the collection to execute both requests and view the test results.
+
+## Day 2: Filtering posts and nested comments
+
+Tested JSONPlaceholder requests in Postman:
+
+- `GET /posts?userId=1` — checks the filtered posts response and verifies the returned posts belong to the requested user.
+- `GET /posts/1/comments` — checks the comments response structure and verifies the comments belong to post 1.
+
+Added tests for the response status, response time, content type, response structure and data relationships.
