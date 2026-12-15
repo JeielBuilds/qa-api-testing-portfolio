@@ -19,3 +19,9 @@ Tested JSONPlaceholder requests in Postman:
 - `GET /posts/1/comments` — checks the comments response structure and verifies the comments belong to post 1.
 
 Added tests for the response status, response time, content type, response structure and data relationships.
+
+## Day 3: POST, PUT, PATCH and DELETE
+
+Practised creating, replacing, partially updating and deleting posts with JSONPlaceholder in Postman. Added request bodies and checked the responses, including status codes, content type and returned data.
+
+Note: JSONPlaceholder simulates write operations; changes are not permanently saved.
