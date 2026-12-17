@@ -23,15 +23,15 @@
               "",
               "pm.test(\"Response Body is JSON\", () => {",
               "",
-              "    pm.expect(post).to.be.an('object');",
-              "    pm.expect(post).to.have.property('id');",
+              "    pm.expect(post).to.be.an('object').and.not.empty;",
+              "    pm.expect(post).to.have.property(\"id\");",
               "    pm.expect(post).to.have.property('userId');",
               "    pm.expect(post).to.have.property('title');",
               "    pm.expect(post).to.have.property('body');",
               "});",
               "",
               "pm.test(\"Post has the expected fields\", () => {",
-              "    pm.expect(post.id).to.eql(1);",
+              "    pm.expect(post.id).to.eql(Number(pm.collectionVariables.get(\"postId\")));",
               "    pm.expect(post.id).to.be.a(\"number\");",
               "    pm.expect(post.userId).to.be.a(\"number\");",
               "    pm.expect(post.title).to.be.a(\"string\").and.not.empty;",
@@ -49,13 +49,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{BaseURL}}/posts/1",
+          "raw": "{{BaseURL}}/posts/{{postId}}",
           "host": [
             "{{BaseURL}}"
           ],
           "path": [
             "posts",
-            "1"
+            "{{postId}}"
           ]
         }
       },
@@ -134,17 +134,21 @@
               "    pm.expect(pm.response.responseTime).to.be.below(1000);",
               "});",
               "",
-              "var posts = pm.response.json();",
-              "",
               "pm.test(\"Content type is JSON\", () => {",
               "    pm.response.to.have.header('Content-Type');",
               "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
               "});",
               "",
-              "pm.test(\"Relationship between returned data and userId is correct\", () => {",
+              "",
+              "var posts = pm.response.json();",
+              "const expectedUserId = Number(pm.collectionVariables.get(\"userId\"));",
+              "",
+              "pm.test(\"All posts belong to the requested user\", () => {",
+              "    pm.expect(posts).to.be.an(\"array\").that.is.not.empty;",
+              "",
               "    posts.forEach((post) => {",
-              "        pm.expect(post.userId).to.eql(2);",
-              "    })",
+              "        pm.expect(post.userId).to.eql(expectedUserId);",
+              "    });",
               "});",
               "",
               "pm.test(\"Post has the expected fields\", () => {",
@@ -153,7 +157,8 @@
               "        pm.expect(post).to.have.property('id');",
               "        pm.expect(post).to.have.property('title');",
               "        pm.expect(post).to.have.property('body');",
-              "    });",
+              "    })",
+              "",
               "});",
               "",
               "pm.test(\"Response structure is correct\", () => {",
@@ -163,7 +168,7 @@
               "        pm.expect(post.id).to.be.a('number');",
               "        pm.expect(post.title).to.be.a('string').and.not.empty;",
               "        pm.expect(post.body).to.be.a('string').and.not.empty;",
-              "    })",
+              "    });",
               "});",
               ""
             ]
@@ -174,7 +179,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{BaseURL}}/posts/?userId=2",
+          "raw": "{{BaseURL}}/posts/?userId={{userId}}",
           "host": [
             "{{BaseURL}}"
           ],
@@ -185,7 +190,7 @@
           "query": [
             {
               "key": "userId",
-              "value": "2"
+              "value": "{{userId}}"
             },
             {
               "key": "id",
@@ -245,13 +250,13 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{BaseURL}}/posts/1/comments",
+          "raw": "{{BaseURL}}/posts/{{postId}}/comments",
           "host": [
             "{{BaseURL}}"
           ],
           "path": [
             "posts",
-            "1",
+            "{{postId}}",
             "comments"
           ],
           "query": [
@@ -517,6 +522,14 @@
   "variable": [
     {
       "key": "BaseURL",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "postId",
       "value": ""
     }
   ]
